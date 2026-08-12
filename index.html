@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dushyant's Birthday 🎂</title>
+
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="background">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+</div>
+
+<audio id="music" loop>
+    <source src="assets/birthday-music.mp3" type="audio/mpeg">
+</audio>
+
+<button class="music" id="musicButton" onclick="toggleMusic()">♫</button>
+
+
+<!-- NAME -->
+<section class="screen active" id="nameScreen">
+    <div class="card">
+
+        <div class="eyebrow">PRIVATE BIRTHDAY EXPERIENCE</div>
+
+        <div class="emoji">🎂</div>
+
+        <h1>
+            Before we<br>
+            <span>begin...</span>
+        </h1>
+
+        <p>
+            First, tell me your name. 👀<br>
+            Don't worry, your Aadhaar is safe. 😂
+        </p>
+
+        <input
+            id="nameInput"
+            type="text"
+            maxlength="30"
+            placeholder="Enter your name"
+        >
+
+        <button class="primary" onclick="saveName()">
+            Enter Birthday Zone →
+        </button>
+
+    </div>
+</section>
+
+
+<!-- WISH -->
+<section class="screen" id="wishScreen">
+    <div class="card">
+
+        <div class="eyebrow">IMPORTANT QUESTION</div>
+
+        <div class="emoji">🤨</div>
+
+        <h1>
+            Hey <span id="welcomeName"></span>!
+        </h1>
+
+        <p>
+            Are you actually here to wish
+            <strong>Dushyant</strong>?
+        </p>
+
+        <div class="twoButtons">
+
+            <button class="yes" onclick="confirmWish()">
+                YES ❤️
+            </button>
+
+            <button class="no" id="noButton" onclick="escapeNo()">
+                NO 😭
+            </button>
+
+        </div>
+
+        <div class="message" id="wishMessage"></div>
+
+    </div>
+</section>
+
+
+<!-- THANK YOU -->
+<section class="screen" id="thankScreen">
+    <div class="card">
+
+        <div class="emoji">❤️</div>
+
+        <div class="eyebrow">WISH RECEIVED</div>
+
+        <h1>
+            Thank you,<br>
+            <span id="thankName"></span>!
+        </h1>
+
+        <p>
+            Your birthday wish has officially
+            reached the Birthday Department. 🎉
+        </p>
+
+        <div class="stamp">
+            WISH RECEIVED ✓
+        </div>
+
+        <button class="primary" onclick="goCelebrate()">
+            Continue →
+        </button>
+
+    </div>
+</section>
+
+
+<!-- PARTY / TRIP -->
+<section class="screen" id="celebrateScreen">
+    <div class="wideCard">
+
+        <div class="eyebrow">STEP 02</div>
+
+        <h1>
+            How should we<br>
+            <span>celebrate?</span>
+        </h1>
+
+        <p>
+            Choose wisely. One option has been sabotaged. 😈
+        </p>
+
+        <div class="choiceGrid">
+
+            <button class="choice" onclick="chooseParty()">
+                <span>🎉</span>
+
+                <div>
+                    <strong>PARTY</strong>
+                    <small>Food • Fun • Chaos</small>
+                </div>
+
+                <b>→</b>
+            </button>
+
+            <button class="choice" id="tripButton" onclick="runAwayTrip()">
+                <span>✈️</span>
+
+                <div>
+                    <strong>TRIP</strong>
+                    <small>Escape reality</small>
+                </div>
+
+                <b>→</b>
+            </button>
+
+        </div>
+
+        <div class="message" id="tripMessage"></div>
+
+    </div>
+</section>
+
+
+<!-- WHEEL -->
+<section class="screen" id="wheelScreen">
+    <div class="wheelCard">
+
+        <div class="eyebrow">STEP 03 · FOOD DESTINY</div>
+
+        <h1>
+            What are you<br>
+            <span>getting me?</span>
+        </h1>
+
+        <p>
+            Spin the wheel and accept your destiny. 😂
+        </p>
+
+        <div class="wheelContainer">
+
+            <div class="pointer">▼</div>
+
+            <canvas id="wheel" width="600" height="600"></canvas>
+
+            <div class="wheelCenter">SPIN</div>
+
+        </div>
+
+        <button
+            class="spinButton"
+            id="spinButton"
+            onclick="spinWheel()"
+        >
+            SPIN THE WHEEL 🎡
+        </button>
+
+        <div class="message" id="spinMessage"></div>
+
+    </div>
+</section>
+
+
+<!-- BAD LUCK -->
+<section class="screen" id="badLuckScreen">
+    <div class="card">
+
+        <div class="emoji shake">😈</div>
+
+        <div class="eyebrow">DESTINY HAS SPOKEN</div>
+
+        <h1>
+            <span>BAD LUCK.</span>
+        </h1>
+
+        <p>
+            You trusted a wheel.<br>
+            That's on you. 😂
+        </p>
+
+        <div class="funnyBox">
+            🎲 Calculating result...
+            <br><br>
+            <strong>ERROR 404: YOUR LUCK NOT FOUND 💀</strong>
+        </div>
+
+        <button class="primary" onclick="showTreat()">
+            What did I win? 👀
+        </button>
+
+    </div>
+</section>
+
+
+<!-- TREAT -->
+<section class="screen" id="treatScreen">
+    <div class="card">
+
+        <div class="emoji">🎁</div>
+
+        <div class="eyebrow">CONGRATULATIONS</div>
+
+        <h1>
+            You won<br>
+            <span>nothing.</span>
+        </h1>
+
+        <div class="treatBox">
+
+            🍕 🍔 🍛 🍰
+
+            <strong>
+                BUT YOU OWE DUSHYANT<br>
+                A BIRTHDAY TREAT.
+            </strong>
+
+            <small>
+                No refunds. No negotiations. 😂
+            </small>
+
+        </div>
+
+        <button class="primary" onclick="startQuiz()">
+            Accept My Fate 😭
+        </button>
+
+    </div>
+</section>
+
+
+<!-- QUIZ -->
+<section class="screen" id="quizScreen">
+    <div class="card quizCard">
+
+        <div class="eyebrow">HONEST FRIENDSHIP TEST</div>
+
+        <div class="questionCount">
+            QUESTION <span id="questionNumber">1</span> / 5
+        </div>
+
+        <h2 id="questionText"></h2>
+
+        <div id="answers"></div>
+
+        <p class="honestNote">
+            There are no right answers. 👀<br>
+            Just give your honest answer.
+        </p>
+
+    </div>
+</section>
+
+
+<!-- SUBMIT -->
+<section class="screen" id="submitScreen">
+    <div class="card">
+
+        <div class="emoji">👀</div>
+
+        <div class="eyebrow">ONE LAST THING</div>
+
+        <h1>
+            Ready to submit<br>
+            your <span>honest answers?</span>
+        </h1>
+
+        <p>
+            Think carefully...<br>
+            Dushyant might actually see them. 😂
+        </p>
+
+        <div class="answerPreview">
+            <div><b>Q1</b><span id="preview1"></span></div>
+            <div><b>Q2</b><span id="preview2"></span></div>
+            <div><b>Q3</b><span id="preview3"></span></div>
+            <div><b>Q4</b><span id="preview4"></span></div>
+            <div><b>Q5</b><span id="preview5"></span></div>
+        </div>
+
+        <button
+            class="primary"
+            id="submitButton"
+            onclick="submitAnswers()"
+        >
+            SUBMIT MY HONEST ANSWERS ❤️
+        </button>
+
+        <div class="message" id="submitStatus"></div>
+
+    </div>
+</section>
+
+
+<!-- RESPONSE -->
+<section class="screen" id="responseScreen">
+    <div class="card">
+
+        <div class="successIcon">✓</div>
+
+        <div class="eyebrow">RESPONSE RECEIVED</div>
+
+        <h1>
+            You're officially<br>
+            <span>exposed. 😂</span>
+        </h1>
+
+        <p>
+            Your honest answers have been
+            delivered to Dushyant. 👀
+        </p>
+
+        <div class="funnyBox">
+            📩 RESPONSE SENT
+            <br><br>
+            <strong>
+                Good luck explaining Question 5. 💀
+            </strong>
+        </div>
+
+        <button class="primary" onclick="showCertificate()">
+            Continue →
+        </button>
+
+    </div>
+</section>
+
+
+<!-- CERTIFICATE -->
+<section class="screen" id="certificateScreen">
+
+    <div class="certificate">
+
+        <div class="certificateInside">
+
+            <div class="eyebrow">OFFICIAL DOCUMENT</div>
+
+            <div class="trophy">🏆</div>
+
+            <h1>
+                Birthday<br>
+                <span>Wisher</span>
+            </h1>
+
+            <div class="line"></div>
+
+            <p>This certifies that</p>
+
+            <h2 id="certificateName"></h2>
+
+            <p>
+                successfully survived<br>
+                Dushyant's Birthday Experience.
+            </p>
+
+            <div class="verified">
+                ✓ VERIFIED WISHER
+            </div>
+
+        </div>
+
+        <button class="primary" onclick="showSurprise()">
+            Open Final Surprise 🎁
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- SURPRISE -->
+<section class="screen" id="surpriseScreen">
+
+    <div class="surprise">
+
+        <div class="eyebrow">ONE LAST SURPRISE</div>
+
+        <div class="gift">🎁</div>
+
+        <h1>Ready?</h1>
+
+        <p>
+            Something special is waiting...
+        </p>
+
+        <button class="primary" onclick="startCountdown()">
+            OPEN IT ✦
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- COUNTDOWN -->
+<section class="screen countdownScreen" id="countdownScreen">
+
+    <div>
+
+        <div class="eyebrow">
+            PREPARING CELEBRATION
+        </div>
+
+        <div id="countdownNumber">3</div>
+
+    </div>
+
+</section>
+
+
+<!-- FIREWORKS -->
+<section class="screen fireworksScreen" id="fireworksScreen">
+
+    <canvas id="fireworks"></canvas>
+
+    <div class="celebration">
+
+        <div class="eyebrow">
+            ✦ CELEBRATION TIME ✦
+        </div>
+
+        <div class="cake">🎂</div>
+
+        <h1>
+            THANK YOU<br>
+            <span>SO MUCH</span>
+        </h1>
+
+        <h2 id="finalName"></h2>
+
+        <p>
+            Your wish genuinely made
+            my birthday special. ❤️
+        </p>
+
+        <button
+            class="celebrateButton"
+            onclick="finalPage()"
+        >
+            One More Firework 💥
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- FINAL -->
+<section class="screen" id="finalScreen">
+
+    <div class="final">
+
+        <div class="finalStar">✦</div>
+
+        <div class="eyebrow">FROM MY HEART</div>
+
+        <h1>
+            THANK YOU<br>
+            <span>SO MUCH.</span>
+        </h1>
+
+        <p id="finalMessage"></p>
+
+        <div class="finalCake">🎂</div>
+
+        <div class="stars">
+            ✦ &nbsp; ✦ &nbsp; ✦
+        </div>
+
+    </div>
+
+</section>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
